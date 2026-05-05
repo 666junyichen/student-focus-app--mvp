@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sprout — Student Task Sprout</title>
+<link rel="stylesheet" href="styles.css"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html, body { background: #E9E5DD; }
+  .frame-wrap {
+    width: 390px; height: 780px;
+    border-radius: 44px;
+    background: #1F1D1A;
+    padding: 8px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .frame-inner {
+    width: 100%; height: 100%;
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg);
+  }
+  .island {
+    position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 32px; border-radius: 20px;
+    background: #000; z-index: 99;
+  }
+  .home-ind {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    width: 124px; height: 4px; border-radius: 4px;
+    background: rgba(0,0,0,0.25); z-index: 99;
+  }
+  .dark .home-ind { background: rgba(255,255,255,0.6); }
+  .dots::after {
+    content: '...';
+    display: inline-block;
+    width: 16px;
+    overflow: hidden;
+    animation: dots 1.4s steps(4) infinite;
+  }
+  @keyframes dots {
+    0% { width: 0; }
+    100% { width: 16px; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="screens-1.jsx"></script>
+<script type="text/babel" src="screens-2.jsx"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "dark": false,
+  "charStyle": "blob",
+  "timerLayout": "radial"
+}/*EDITMODE-END*/;
+
+const SCREEN_LIST = [
+  { id: 'onboarding', label: '01 Onboarding', section: 'flow' },
+  { id: 'home',       label: '02 Today',       section: 'flow' },
+  { id: 'breakdown',  label: '03 AI Breakdown',section: 'flow' },
+  { id: 'calendar',   label: '04 Calendar',    section: 'flow' },
+  { id: 'rem-takeover', label: '05a Reminder · Takeover', section: 'reminders' },
+  { id: 'rem-push',     label: '05b Reminder · Push',     section: 'reminders' },
+  { id: 'rem-widget',   label: '05c Reminder · Widget',   section: 'reminders' },
+  { id: 'timer',      label: '06 Active Timer',section: 'flow' },
+  { id: 'reward',     label: '07 Reward',      section: 'flow' },
+  { id: 'character',  label: '08 Sprout',      section: 'flow' },
+  { id: 'stats',      label: '09 Stats',       section: 'flow' },
+];
+
+function Frame({ children, dark }) {
+  return (
+    <div className={`frame-wrap${dark ? ' dark' : ''}`}>
+      <div className="island"/>
+      <div className="frame-inner" style={{ background: dark ? '#1A1815' : '#FAFAF7' }}>
+        {children}
+      </div>
+      <div className="home-ind"/>
+    </div>
+  );
+}
+
+function Phone({ screenId, tweaks, setTweaks, persistent }) {
+  const [internalScreen, setInternalScreen] = React.useState(screenId);
+  const [state, setState] = React.useState({ sproutName: 'Mossie', completed: [], outfit: 'default' });
+
+  // when screen prop changes (canvas), sync; in standalone mode prop is fixed
+  React.useEffect(() => { setInternalScreen(screenId); }, [screenId]);
+
+  const goto = (id) => {
+    if (persistent) {
+      setInternalScreen(id);
+    } else {
+      setInternalScreen(id);
+    }
+  };
+
+  const props = { goto, state, setState, tweaks };
+  const cur = internalScreen;
+
+  let screen = null;
+  if (cur === 'onboarding') screen = <ScreenOnboarding {...props}/>;
+  else if (cur === 'home') screen = <ScreenHome {...props}/>;
+  else if (cur === 'calendar') screen = <ScreenCalendar {...props}/>;
+  else if (cur === 'breakdown') screen = <ScreenBreakdown {...props}/>;
+  else if (cur === 'rem-takeover') screen = <ScreenReminderTakeover {...props}/>;
+  else if (cur === 'rem-push') screen = <ScreenReminderPush {...props}/>;
+  else if (cur === 'rem-widget') screen = <ScreenReminderWidget {...props}/>;
+  else if (cur === 'timer') screen = <ScreenTimer {...props}/>;
+  else if (cur === 'reward') screen = <ScreenReward {...props}/>;
+  else if (cur === 'character') screen = <ScreenCharacter {...props}/>;
+  else if (cur === 'stats') screen = <ScreenStats {...props}/>;
+
+  return (
+    <Frame dark={tweaks.dark}>
+      <div className={tweaks.dark ? 'dark' : ''} style={{ width: '100%', height: '100%' }}>
+        {screen}
+      </div>
+    </Frame>
+  );
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const setTweaks = (k, v) => setTweak(k, v);
+
+  const flowScreens = SCREEN_LIST.filter(s => s.section === 'flow');
+  const reminderScreens = SCREEN_LIST.filter(s => s.section === 'reminders');
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="lifecycle" title="Sprout — Full Lifecycle"
+          subtitle="Onboarding → daily use → focus → reward · tap any screen to focus, navigate inside via the tab bar or buttons">
+          {flowScreens.map(s => (
+            <DCArtboard key={s.id} id={s.id} label={s.label} width={406} height={796}>
+              <div data-screen-label={s.label} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#E9E5DD' }}>
+                <Phone screenId={s.id} tweaks={tweaks} setTweaks={setTweaks} persistent/>
+              </div>
+            </DCArtboard>
+          ))}
+        </DCSection>
+
+        <DCSection id="reminders" title="Reminder Moment — Three Variations"
+          subtitle="Same trigger, three surfaces: full-screen takeover, push notification, lock-screen widget">
+          {reminderScreens.map(s => (
+            <DCArtboard key={s.id} id={s.id} label={s.label} width={406} height={796}>
+              <div data-screen-label={s.label} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#E9E5DD' }}>
+                <Phone screenId={s.id} tweaks={tweaks} setTweaks={setTweaks} persistent/>
+              </div>
+            </DCArtboard>
+          ))}
+        </DCSection>
+
+        <DCPostIt top={20} left={60} rotate={-3} width={210}>
+          Open any artboard for a clickable hub. Each Phone keeps its own nav state once focused.
+        </DCPostIt>
+      </DesignCanvas>
+
+      <TweaksPanel>
+        <TweakSection title="Theme">
+          <TweakToggle label="Dark mode" value={tweaks.dark} onChange={v => setTweak('dark', v)}/>
+        </TweakSection>
+        <TweakSection title="Character">
+          <TweakRadio label="Art style" value={tweaks.charStyle}
+            options={[
+              { value: 'blob', label: '3D Blob' },
+              { value: 'pixel', label: 'Pixel' },
+              { value: 'flat', label: 'Flat' },
+            ]}
+            onChange={v => setTweak('charStyle', v)}/>
+        </TweakSection>
+        <TweakSection title="Focus timer">
+          <TweakRadio label="Layout" value={tweaks.timerLayout}
+            options={[
+              { value: 'radial', label: 'Radial' },
+              { value: 'minimal', label: 'Minimal' },
+            ]}
+            onChange={v => setTweak('timerLayout', v)}/>
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
