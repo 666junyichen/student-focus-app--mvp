@@ -1,25 +1,113 @@
-# CODING AGENTS: READ THIS FIRST
+# Student Focus App MVP
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Portfolio case study for **Sprout**, a student productivity MVP designed during a SUED / Design x Tech activity.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+Sprout helps busy students stay focused by turning large study responsibilities into small scheduled actions, then rewarding completed focus sessions through a gentle character-growth system.
 
-## What you should do — IMPORTANT
+## Project Context
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+This was a 4-person group project from a SUED / Design x Tech activity. Our group selected **Topic 2**:
 
-**Read `project/Sprout.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+> Design a simple and effective tech solution that helps students stay focused and manage their study tasks efficiently.
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+The challenge focused on a student persona named Alex, who feels overwhelmed by multiple study tasks, procrastinates when work feels too large, and needs a calmer way to plan and complete study sessions.
 
-## About the design files
+## Problem
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+Students often have study work scattered across different sources, such as learning platforms, email, and calendars. Even when they know what they need to do, tasks can feel too large or vague, which makes it harder to start.
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+Sprout explores a simple MVP direction:
 
-## Bundle contents
+- collect study responsibilities from sources like Canvas, email, and Google Calendar
+- break large tasks into 5-30 minute action items
+- suggest where those action items can fit into the student's existing schedule
+- send low-stress reminders when it is time to begin
+- reward completed focus sessions with tokens for an in-app character
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Candelite-LP` project files (HTML prototypes, assets, components)
+## Design Process
+
+### Persona
+
+Our target user is **Alex**, a busy student balancing lectures, assignments, study sessions, and personal commitments. Alex wants to be productive but often feels overloaded when tasks are not clearly broken down.
+
+Alex needs:
+
+- a simple task view that shows one manageable action at a time
+- study tasks broken into smaller steps
+- reminders that feel supportive rather than stressful
+- a visible sense of progress
+- lightweight motivation to return to the app
+
+### User Flow
+
+The MVP flow follows a full student task lifecycle:
+
+1. Open the app and review today's study plan.
+2. See tasks imported or suggested from academic sources.
+3. Break a large task into smaller focus sessions.
+4. Fit sessions into open calendar slots.
+5. Receive a reminder when a scheduled session starts.
+6. Start a focus timer.
+7. Complete the task and earn tokens.
+8. Use tokens to feed or customize the Sprout character.
+9. Review study progress and streaks.
+
+## MVP Features
+
+- **Today view**: a calm daily task list with course labels, time estimates, and progress.
+- **AI task breakdown**: turns a larger study guide or assignment into short study sessions.
+- **Calendar smart-fit view**: shows existing calendar events alongside suggested study blocks.
+- **Reminder states**: explores full-screen reminder, push notification, and lock-screen widget patterns.
+- **Focus timer**: supports an active study session with a character encouragement moment.
+- **Reward loop**: completed work gives tokens that can be spent on feeding or dressing the character.
+- **Progress insights**: summarizes focus time, streaks, completed tasks, and course-level study effort.
+- **Design tweaks**: includes light/dark mode, character style options, and alternate timer layouts.
+
+## Final MVP
+
+The final prototype is implemented as a React + Vite app in [`sprout/`](./sprout).
+
+There is also an exported design handoff prototype in [`project/`](./project), plus the original design conversation in [`chats/chat1.md`](./chats/chat1.md).
+
+### Run Locally
+
+```bash
+cd sprout
+npm install
+npm run dev
+```
+
+### Build
+
+```bash
+cd sprout
+npm run build
+```
+
+## My Contribution
+
+This MVP was created collaboratively by a 4-person team. My contribution included participating in the Topic 2 direction, shaping the student productivity concept, contributing to the persona and user-flow thinking, and helping package the final MVP into a portfolio-ready case study.
+
+For this personal repository, I preserved the project code and organized the documentation to explain the design context, process, core product decisions, and final outcome.
+
+## Tech Stack
+
+- React
+- Vite
+- CSS
+- Interactive mobile prototype screens
+
+## Repository Structure
+
+```text
+.
+├── README.md              # Portfolio case study
+├── chats/                 # Design conversation transcript
+├── project/               # Exported design handoff prototype
+├── sprout/                # React + Vite MVP implementation
+└── sprout.zip             # Archived copy of the implementation
+```
+
+## Notes
+
+This is a portfolio adaptation of a group activity project. The app is a prototype MVP and does not connect to live Canvas, email, or calendar APIs yet. The goal is to communicate the product concept, UX flow, and interactive MVP experience.
